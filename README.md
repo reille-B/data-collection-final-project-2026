@@ -1,4 +1,4 @@
-# Final Exam Project — Data Collection (AIMS Senegal 2026-2027)
+# Final Exam Project of Data Collection (AIMS Senegal 2026-2027)
 
 Web scraping, data cleaning and deployment of a Streamlit application on two websites of cars for sale in Senegal:
 - **Dakar-Auto**: https://dakar-auto.com/senegal/voitures-4 (pages 1 to 2780)
