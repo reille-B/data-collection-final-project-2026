@@ -2,7 +2,7 @@
 
 Web scraping, data cleaning and deployment of a Streamlit application on two websites of cars for sale in Senegal:
 - **Dakar-Auto**: https://dakar-auto.com/senegal/voitures-4 (pages 1 to 2780)
-- **Gaaraas**: https://www.gaaraas.com/fr/users/dakar-auto (pages 1 to 100;reality only pages 1 to 13 contain ads)
+- **Gaaraas**: https://www.gaaraas.com/fr/users/dakar-auto (pages 1 to 100; in reality, only pages 1 to 13 contain ads)
 
 ## Screenshots of the app
 
