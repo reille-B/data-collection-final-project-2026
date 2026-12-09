@@ -9,9 +9,7 @@ from requests import get
 from bs4 import BeautifulSoup as bs
 
 
-# ------------------------------------------------------------------
 # DESIGN : page settings and AIMS Senegal colors
-# ------------------------------------------------------------------
 AIMS_RED = '#8A1E04'
 AIMS_DARK = '#231F20'
 
@@ -47,9 +45,7 @@ def header(name, text):
     st.markdown(f'<h2>{icon(name)} {text}</h2>', unsafe_allow_html=True)
 
 
-# ------------------------------------------------------------------
-# COURSE : scraping functions with BeautifulSoup (DC 3 / DC 4)
-# ------------------------------------------------------------------
+# COURSE : scraping functions with BeautifulSoup
 def scrape_dakar_auto(start_page, end_page):
     df = pd.DataFrame()
     for index_page in range(start_page, end_page + 1):
@@ -73,7 +69,7 @@ def scrape_dakar_auto(start_page, end_page):
                 category = container.find('h4', 'listing-card__header__category').text.replace(condition, '').strip()
                 # price
                 price = re.sub(r"\D", "", container.find('h3', 'listing-card__header__price font-weight-bold text-uppercase mb-0').text)
-                # attributes : Ref. / mileage / transmission / fuel
+                # attributes mileage, transmission, fuel
                 attributes = [attribute.text.strip() for attribute in container.find_all('li', 'listing-card__attribute list-inline-item')]
                 fuel = attributes[-1]
                 transmission = attributes[-2]
@@ -85,9 +81,17 @@ def scrape_dakar_auto(start_page, end_page):
                 owner = container.find('p', 'time-author').text.replace('Par ', '').strip()
                 # image url
                 img_link = 'https://dakar-auto.com' + container.find('img', 'img-fluid')['src']
-                dic = {'brand': brand, 'model': model, 'year': year, 'condition': condition,
-                       'price': price, 'mileage': mileage, 'transmission': transmission,
-                       'fuel': fuel, 'owner': owner, 'img_link': img_link, 'category': category}
+                dic = {'brand': brand, 
+                       'model': model, 
+                       'year': year, 
+                       'condition': condition,
+                       'price': price, 
+                       'mileage': mileage, 
+                       'transmission': transmission,
+                       'fuel': fuel, 
+                       'owner': owner, 
+                       'img_link': img_link, 
+                       'category': category}
                 data.append(dic)
             except:
                 pass
@@ -111,12 +115,12 @@ def scrape_gaaraas(start_page, end_page):
                 year = title[0]
                 brand = title[1]
                 model = " ".join(title[2:])
-                # price (some ads have no price)
+                # price
                 try:
                     price = re.sub(r"\D", "", container.find('span', 'price').text)
                 except:
                     price = np.nan
-                # mileage (some ads have no mileage)
+                # mileage
                 try:
                     mileage = re.sub(r"\D", "", container.find('div', 'ad-vehicle-mileage').find('div', 'value').text)
                 except:
@@ -125,8 +129,13 @@ def scrape_gaaraas(start_page, end_page):
                 gearbox = container.find('div', 'transmission').text.strip()
                 # region of sale
                 region = container.find('div', 'location').text.strip()
-                dic = {'brand': brand, 'model': model, 'year': year, 'price': price,
-                       'mileage': mileage, 'gearbox': gearbox, 'region': region}
+                dic = {'brand': brand, 
+                       'model': model, 
+                       'year': year, 
+                       'price': price,
+                       'mileage': mileage, 
+                       'gearbox': gearbox, 
+                       'region': region}
                 data.append(dic)
             except:
                 pass
@@ -135,7 +144,7 @@ def scrape_gaaraas(start_page, end_page):
     return df
 
 
-# COURSE : display the data (DC 8) + DESIGN : pagination + download button
+# COURSE : display the data + DESIGN : pagination + download button
 def load_(dataframe, title):
     st.subheader('Display data dimension')
     st.write('Data dimension: ' + str(dataframe.shape[0]) + ' rows and ' + str(dataframe.shape[1]) + ' columns.')
@@ -165,9 +174,7 @@ def load_(dataframe, title):
     st.download_button('Download data as CSV', dataframe.to_csv(index=False), file_name=title + '.csv', mime='text/csv')
 
 
-# ------------------------------------------------------------------
 # DESIGN : sidebar (logo + menu)
-# ------------------------------------------------------------------
 st.sidebar.image('assets/aims_senegal_logo.png')
 st.sidebar.markdown('### Menu')
 Choices = st.sidebar.radio('What do you want to do?',
@@ -183,9 +190,7 @@ st.markdown(f'<h1>{icon("directions-car", 48)} Cars Data App</h1>', unsafe_allow
 st.markdown('Scrape, download and explore cars for sale in Senegal (**Dakar-Auto** and **Gaaraas**).')
 
 
-# ------------------------------------------------------------------
 # 1. Scrape data (BeautifulSoup) and store it in the database
-# ------------------------------------------------------------------
 if Choices == ':material/travel_explore: Scrape data':
     header('travel-explore', 'Scrape data using BeautifulSoup')
     source = st.radio('Choose the website', ['Dakar-Auto', 'Gaaraas'], horizontal=True)
@@ -222,9 +227,7 @@ if Choices == ':material/travel_explore: Scrape data':
         load_(df, table)
 
 
-# ------------------------------------------------------------------
 # 2. Download the raw data (Web Scraper)
-# ------------------------------------------------------------------
 elif Choices == ':material/download: Download raw data':
     header('download', 'Raw data scraped with Web Scraper (not cleaned)')
     tab1, tab2 = st.tabs(['Dakar-Auto', 'Gaaraas'])
@@ -234,9 +237,7 @@ elif Choices == ':material/download: Download raw data':
         load_(pd.read_csv('data/gaaraas_webscraper_raw.csv'), 'gaaraas_webscraper_raw')
 
 
-# ------------------------------------------------------------------
 # 3. Dashboard of the cleaned data (Selenium) from the SQL database
-# ------------------------------------------------------------------
 elif Choices == ':material/monitoring: Dashboard':
     header('monitoring', 'Dashboard of the cleaned data (Selenium)')
     conn = sqlite3.connect('data/cars.db')
@@ -271,9 +272,7 @@ elif Choices == ':material/monitoring: Dashboard':
                 st.pyplot(plot2)
 
 
-# ------------------------------------------------------------------
 # 4. Evaluation forms
-# ------------------------------------------------------------------
 elif Choices == ':material/rate_review: Evaluate the app':
     header('rate-review', 'Give your feedback')
     st.write('Thank you for using the app! Please choose one of the two forms.')
