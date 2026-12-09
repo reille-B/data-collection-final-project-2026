@@ -4,6 +4,20 @@ Web scraping, data cleaning and deployment of a Streamlit application on two web
 - **Dakar-Auto**: https://dakar-auto.com/senegal/voitures-4 (pages 1 to 2780)
 - **Gaaraas**: https://www.gaaraas.com/fr/users/dakar-auto (pages 1 to 100;reality only pages 1 to 13 contain ads)
 
+## Screenshots of the app
+
+**Scrape data** (BeautifulSoup, choose the website and the first and last page)
+
+![Scrape data](assets/screenshots/scrape_data.png)
+
+**Download raw data** (Web Scraper, with pagination)
+
+![Download raw data](assets/screenshots/download_raw_data.png)
+
+**Dashboard** (cleaned data from Selenium, read from the SQLite database)
+
+![Dashboard](assets/screenshots/dashboard.png)
+
 ## Content
 
 | Folder / file | Task |

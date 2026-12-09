@@ -218,12 +218,13 @@ if Choices == ':material/travel_explore: Scrape data':
             conn = sqlite3.connect('data/cars.db')
             df.to_sql(table, conn, index=False, if_exists='append')
             conn.close()
-        # keep the scraped data in memory, so the table stays when we change the page
-        st.session_state['scraped'] = (df, table)
+        # keep the scraped data in memory (one per website), so the table stays when we change the page
+        st.session_state['scraped_' + source] = (df, table, start_page, end_page)
 
-    if 'scraped' in st.session_state:
-        df, table = st.session_state['scraped']
-        st.success(str(df.shape[0]) + ' cars scraped and saved in the database.')
+    # show the last data scraped for the chosen website
+    if 'scraped_' + source in st.session_state:
+        df, table, first, last = st.session_state['scraped_' + source]
+        st.success(source + ': ' + str(df.shape[0]) + ' cars scraped (pages ' + str(first) + ' to ' + str(last) + ') and saved in the database.')
         load_(df, table)
 
 
